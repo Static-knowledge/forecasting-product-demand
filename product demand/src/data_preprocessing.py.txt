@@ -1,0 +1,16 @@
+# src/data_preprocessing.py
+
+import pandas as pd
+
+def preprocess_data(filepath):
+    df = pd.read_csv(filepath)
+    df["Date"] = pd.to_datetime(df["Date"])
+    df = df.sort_values("Date")
+
+    # Aggregate weekly sales
+    df = df.groupby("Date")["Weekly_Sales"].sum().reset_index()
+    df.to_csv("data/processed/processed_sales.csv", index=False)
+    return df
+
+if __name__ == "__main__":
+    preprocess_data("data/raw/walmart_sales.csv")

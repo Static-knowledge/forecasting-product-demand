@@ -1,0 +1,14 @@
+# src/evaluate.py
+
+import pandas as pd
+import joblib
+import matplotlib.pyplot as plt
+
+model = joblib.load("models/arima_model.pkl")
+forecast = model.forecast(steps=12)
+
+plt.plot(forecast, label="Forecast")
+plt.title("12-Week Sales Forecast")
+plt.legend()
+plt.savefig("results/forecast_plots.png")
+plt.show()

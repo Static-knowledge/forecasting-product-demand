@@ -1,0 +1,14 @@
+# src/train_arima.py
+
+import pandas as pd
+import joblib
+from statsmodels.tsa.arima.model import ARIMA
+
+df = pd.read_csv("data/processed/processed_sales.csv")
+series = df["Weekly_Sales"]
+
+model = ARIMA(series, order=(5,1,0))
+model_fit = model.fit()
+
+joblib.dump(model_fit, "models/arima_model.pkl")
+print("ARIMA model trained and saved.")
